@@ -81,12 +81,12 @@
     <main>
         <section id="introduction">
             <h2>Project Overview</h2>
-            <p>This data visualization project utilizes the World Happiness Report datasets spanning the four years from 2017 to 2020 [4-7]. The datasets provide annual rankings of global happiness and include the underlying metrics that contribute to a country's overall score [1]. The visualizations below explore global rankings, multi-year trends, economic correlations, and geographic distributions.</p>
+            <p>This data visualization project utilizes the World Happiness Report datasets spanning the four years from 2017 to 2020. The datasets provide annual rankings of global happiness and include the underlying metrics that contribute to a country's overall score. The visualizations below explore global rankings, multi-year trends, economic correlations, and geographic distributions.</p>
         </section>
 
         <section id="part1">
             <h2>Part 1: Top 10 Happiest Countries (2020)</h2>
-            <p><strong>Goal:</strong> Identify the top 10 happiest countries in the most recent year available and create a barplot arranged in decreasing order [1].</p>
+            <p><strong>Goal:</strong> Identify the top 10 happiest countries in the most recent year available and create a barplot arranged in decreasing order.</p>
             <pre><code># Load the necessary library
 library(ggplot2)
 
@@ -104,13 +104,13 @@ ggplot(top_10_2020, aes(x = reorder(Country.name, -Ladder.score), y = Ladder.sco
   ) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
             <div class="interpretation">
-                <p><strong>Analysis:</strong> The data correctly identifies Finland, Denmark, Switzerland, Iceland, Norway, Netherlands, Sweden, New Zealand, Austria, and Luxembourg as the top 10 happiest countries globally in 2020 [7-9].</p>
+                <p><strong>Analysis:</strong> The data correctly identifies Finland, Denmark, Switzerland, Iceland, Norway, Netherlands, Sweden, New Zealand, Austria, and Luxembourg as the top 10 happiest countries globally in 2020.</p>
             </div>
         </section>
 
         <section id="part2">
             <h2>Part 2: Four-Year Trend for Specific Countries</h2>
-            <p><strong>Goal:</strong> Visualize how the happiness score changed over the 4 years for China, India, USA, Indonesia, Japan, and Russia [1].</p>
+            <p><strong>Goal:</strong> Visualize how the happiness score changed over the 4 years for China, India, USA, Indonesia, Japan, and Russia.</p>
             <pre><code># Extract relevant columns, standardize names, and add a Year column
 df_2017 <- data.frame(Country = data_2017$Country, Score = data_2017$Happiness.Score, Year = 2017)
 df_2018 <- data.frame(Country = data_2018$Country.or.region, Score = data_2018$Score, Year = 2018)
@@ -136,13 +136,13 @@ ggplot(trend_data, aes(x = Year, y = Score, color = Country, group = Country)) +
             </div>
 
             <div class="interpretation">
-                <p><strong>Graph Interpretation:</strong> The line graph reveals that among the six selected countries, the United States maintained the highest and most stable happiness score from 2017 to 2020 [10]. Conversely, India recorded the lowest scores and suffered the most significant continuous decline over the four-year period [10]. Furthermore, while countries like Japan and China remained relatively stable, Russia experienced a steady decrease in its national happiness score [10].</p>
+                <p><strong>Graph Interpretation:</strong> The line graph reveals that among the six selected countries, the United States maintained the highest and most stable happiness score from 2017 to 2020. Conversely, India recorded the lowest scores and suffered the most significant continuous decline over the four-year period. Furthermore, while countries like Japan and China remained relatively stable, Russia experienced a steady decrease in its national happiness score.</p>
             </div>
         </section>
 
         <section id="part3">
             <h2>Part 3: Consistently Top 10 Countries (2017–2020)</h2>
-            <p><strong>Goal:</strong> Identify which countries have consistently ranked as the top 10 happiest countries across all 4 years [1].</p>
+            <p><strong>Goal:</strong> Identify which countries have consistently ranked as the top 10 happiest countries across all 4 years.</p>
             <pre><code># Get the top 10 countries for each year
 top10_2017 <- head(data_2017[order(-data_2017$Happiness.Score), ]$Country, 10)
 top10_2018 <- head(data_2018[order(-data_2018$Score), ]$Country.or.region, 10)
@@ -155,13 +155,13 @@ consistent_top_countries <- intersect(
 )
 print(consistent_top_countries)</code></pre>
             <div class="interpretation">
-                <p><strong>Analysis:</strong> By analyzing the top 10 happiest countries for each individual year, we found that 8 countries consistently ranked in the top 10 across all four years from 2017 to 2020 [4-7]. These consistent top performers are primarily Northern and Western European nations (Norway, Denmark, Iceland, Switzerland, Finland, Netherlands, and Sweden), along with New Zealand.</p>
+                <p><strong>Analysis:</strong> By analyzing the top 10 happiest countries for each individual year, we found that 8 countries consistently ranked in the top 10 across all four years from 2017 to 2020. These consistent top performers are primarily Northern and Western European nations (Norway, Denmark, Iceland, Switzerland, Finland, Netherlands, and Sweden), along with New Zealand.</p>
             </div>
         </section>
 
         <section id="part4">
             <h2>Part 4: Correlation Between GDP per Capita and Happiness</h2>
-            <p><strong>Goal:</strong> Create a scatter plot with GDP per capita on the x-axis, happiness score on the y-axis, and year as a legend title to explore their correlation [1].</p>
+            <p><strong>Goal:</strong> Create a scatter plot with GDP per capita on the x-axis, happiness score on the y-axis, and year as a legend title to explore their correlation.</p>
             <pre><code># Standardize columns and bind datasets (using Explained GDP for 2020 to match scales)
 df17_gdp <- data.frame(Country = data_2017$Country, Happiness_Score = data_2017$Happiness.Score, GDP_per_Capita = data_2017$Economy..GDP.per.Capita., Year = 2017)
 df18_gdp <- data.frame(Country = data_2018$Country.or.region, Happiness_Score = data_2018$Score, GDP_per_Capita = data_2018$GDP.per.capita, Year = 2018)
@@ -188,13 +188,13 @@ ggplot(merged_gdp_data, aes(x = GDP_per_Capita, y = Happiness_Score, color = Yea
             </div>
 
             <div class="interpretation">
-                <p><strong>Graph Interpretation:</strong> The scatter plot displays a clear, positive correlation between GDP per capita and happiness scores—as a country's economic output increases, its happiness score generally trends upwards [11]. When analyzing the points by year (indicated by the color legend), the overall positive trajectory remains highly consistent across all four years from 2017 to 2020, meaning the fundamental relationship between national wealth and subjective well-being did not drastically change during this period [11].</p>
+                <p><strong>Graph Interpretation:</strong> The scatter plot displays a clear, positive correlation between GDP per capita and happiness scores—as a country's economic output increases, its happiness score generally trends upwards. When analyzing the points by year (indicated by the color legend), the overall positive trajectory remains highly consistent across all four years from 2017 to 2020, meaning the fundamental relationship between national wealth and subjective well-being did not drastically change during this period.</p>
             </div>
         </section>
 
         <section id="part5">
             <h2>Part 5: Happiness Distribution by Region (2020)</h2>
-            <p><strong>Goal:</strong> Use the "GNI2014" dataset from the treemap package to define regions, then create box plots comparing happiness distributions [1].</p>
+            <p><strong>Goal:</strong> Use the "GNI2014" dataset from the treemap package to define regions, then create box plots comparing happiness distributions.</p>
             <pre><code>library(treemap)
 data(GNI2014)
 
@@ -219,7 +219,7 @@ ggplot(subset(merged_2020_region, !is.na(continent)), aes(x = continent, y = Lad
 
         <section id="part6">
             <h2>Part 6: Impact of Social Support & Life Expectancy</h2>
-            <p><strong>Goal:</strong> Create a bubble plot with life expectancy on the x-axis, social support on the y-axis, and bubble size representing happiness score [1].</p>
+            <p><strong>Goal:</strong> Create a bubble plot with life expectancy on the x-axis, social support on the y-axis, and bubble size representing happiness score.</p>
             <pre><code># Create the bubble plot
 ggplot(data_2020, aes(x = Healthy.life.expectancy, y = Social.support, size = Ladder.score)) +
   geom_point(alpha = 0.6, color = "darkgreen") +
@@ -238,7 +238,7 @@ ggplot(data_2020, aes(x = Healthy.life.expectancy, y = Social.support, size = La
 
         <section id="part7">
             <h2>Part 7: Treemap of Numerical Rankings (2020)</h2>
-            <p><strong>Goal:</strong> Create a treemap for the year 2020, using a color index to display the countries in order of numerical ranking [2].</p>
+            <p><strong>Goal:</strong> Create a treemap for the year 2020, using a color index to display the countries in order of numerical ranking.</p>
             <pre><code>library(treemap)
 
 # Create a numerical rank column based on the Ladder score
@@ -261,13 +261,13 @@ treemap(data_2020,
             </div>
 
             <div class="interpretation">
-                <p><strong>Graph Interpretation:</strong> The 2020 Treemap effectively visualizes global happiness tiers by mapping numerical ranks to a color gradient [12]. The color-coding allows for immediate visual grouping: light yellow boxes instantly identify the world's happiest countries (primarily in Northern Europe), orange tones highlight mid-ranking nations (such as the US and Japan), and dark red boxes point to the lowest-ranking countries (like India and Haiti) [12]. This format provides a comprehensive, at-a-glance summary of global well-being disparities [12].</p>
+                <p><strong>Graph Interpretation:</strong> The 2020 Treemap effectively visualizes global happiness tiers by mapping numerical ranks to a color gradient. The color-coding allows for immediate visual grouping: light yellow boxes instantly identify the world's happiest countries (primarily in Northern Europe), orange tones highlight mid-ranking nations (such as the US and Japan), and dark red boxes point to the lowest-ranking countries (like India and Haiti). This format provides a comprehensive, at-a-glance summary of global well-being disparities.</p>
             </div>
         </section>
 
         <section id="part8">
             <h2>Part 8: Global Choropleth Map</h2>
-            <p><strong>Goal:</strong> Modify starter code to create a choropleth map colored by the true happiness score across geographic regions [2, 3].</p>
+            <p><strong>Goal:</strong> Modify starter code to create a choropleth map colored by the true happiness score across geographic regions.</p>
             <pre><code>library(ggplot2)
 library(maps)
 
